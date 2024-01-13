@@ -549,6 +549,8 @@ ChooseMoveToLearn:
 	; coordinates defined at "hlcoord".
 	; In this case that is the
 	; top left of the screen.
+	xor a
+	ld [wMonType], a
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -736,8 +738,8 @@ ChooseMoveToLearn:
 	call AddNTimes
 	ld a, BANK(Moves)
 	call GetFarByte
-	and a
-	jr z, .print_move_null_attack
+	cp 2
+	jr c, .print_move_null_attack
 	ld [wBuffer1], a
 	ld de, wBuffer1
 	lb bc, 1, 3
@@ -1028,6 +1030,8 @@ Note: The level is displayed directly after the Pokémon's name so it does not h
 	; coordinates defined at "hlcoord".
 	; In this case that is the
 	; top left of the screen.
+	xor a
+	ld [wMonType], a
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -1047,6 +1051,8 @@ Note: The level is displayed directly after the Pokémon's name so it does not h
 	; coordinates defined at "hlcoord".
 	; In this case that is the
 	; top left of the screen.
+	xor a
+	ld [wMonType], a
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -1160,8 +1166,8 @@ This step will vary depending on whether the reader has already implemented the 
 	call AddNTimes
 	ld a, BANK(Moves)
 	call GetFarByte
-	and a
-	jr z, .print_move_null_attack
+	cp 2
+	jr c, .print_move_null_attack
 	ld [wBuffer1], a
 	ld de, wBuffer1
 	lb bc, 1, 3
@@ -1236,8 +1242,8 @@ This step will vary depending on whether the reader has already implemented the 
 	call AddNTimes
 	ld a, BANK(Moves)
 	call GetFarByte
-	and a
-	jr z, .print_move_null_attack
+	cp 2
+	jr c, .print_move_null_attack
 	ld [wBuffer1], a
 	ld de, wBuffer1
 	lb bc, 1, 3
@@ -2548,6 +2554,8 @@ This step will vary depending on whether the reader has already implemented the 
 	; coordinates defined at "hlcoord".
 	; In this case that is the
 	; top left of the screen.
+	xor a
+	ld [wMonType], a
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -2578,6 +2586,8 @@ This step will vary depending on whether the reader has already implemented the 
 	; coordinates defined at "hlcoord".
 	; In this case that is the
 	; top left of the screen.
+	xor a
+	ld [wMonType], a
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -3114,3 +3124,11 @@ The move menu loop has now been implemented.
 **SourApple/SoupPotato**
 
 - ~~Bugging~~ Motivating the writer of this tutorial to complete it.
+
+- Implemented this Move Reminder into Sour Crystal which allowed for more extensive testing.
+
+- Testing
+
+**Vulcandth**
+
+- Explanation of why some missing code was necessary.
